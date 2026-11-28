@@ -73,7 +73,10 @@
   <xacro:jetank_wheels parent="chassis"/>
 
   <!-- Lidar (mounted on chassis top) + IMU (co-located with camera module). -->
-  <xacro:rplidar parent="chassis" x="-0.05" y="0.0" z="0.05"/>
+  <!-- Measured 2026-11-28: lidar axis 6.5 cm behind the robot centre; lidar
+       bottom 2 cm above the chassis top (chassis top = chassis frame + 0.025),
+       laser frame = middle of the 4.1 cm housing: 0.025 + 0.02 + 0.0205. -->
+  <xacro:rplidar parent="chassis" x="-0.065" y="0.0" z="0.0655"/>
   <xacro:imu_sensor parent="camera_link" x="0.0" y="0.0" z="0.0"/>
 
   <!-- ros2_control (conditional) -->
