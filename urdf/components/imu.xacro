@@ -8,7 +8,7 @@
     It is physically co-located with the stereo camera on the robot arm.
   -->
 
-  <xacro:macro name="imu_sensor" params="parent x y z">
+  <xacro:macro name="imu_sensor" params="parent x y z rpy:='0 0 0'">
 
     <link name="imu_link">
       <visual>
@@ -31,7 +31,7 @@
     <joint name="imu_joint" type="fixed">
       <parent link="${parent}"/>
       <child link="imu_link"/>
-      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${rpy}"/>
     </joint>
 
     <!-- Gazebo (Ignition Fortress) IMU sensor. Real hardware ignores <gazebo>

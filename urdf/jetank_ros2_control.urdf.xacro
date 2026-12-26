@@ -77,7 +77,10 @@
        bottom 2 cm above the chassis top (chassis top = chassis frame + 0.025),
        laser frame = middle of the 4.1 cm housing: 0.025 + 0.02 + 0.0205. -->
   <xacro:rplidar parent="chassis" x="-0.065" y="0.0" z="0.0655"/>
-  <xacro:imu_sensor parent="camera_link" x="0.0" y="0.0" z="0.0"/>
+  <!-- Chip axes = camera optical convention (x right, y down, z forward), and the
+       camera leans ~5.5 deg down: measured 2026-12-25 by tilting the robot
+       (robot_check.py motion run, step 9.4). -->
+  <xacro:imu_sensor parent="camera_link" x="0.0" y="0.0" z="0.0" rpy="-1.6664 0 -1.5708"/>
 
   <!-- ros2_control (conditional) -->
   <xacro:if value="$(arg use_ros2_control)">
